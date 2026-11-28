@@ -96,7 +96,8 @@ public class Main {
                 .collect(Collectors.toList())
                 .get(1); //index 1 = second highest
 
-        //OR
+                                    //OR
+
         Employee eemp = employees.stream()
                 .filter(Employee::isActive)
                 .sorted(Comparator.comparing(Employee::getSalary).reversed())
@@ -119,7 +120,7 @@ public class Main {
         //14. Get a Map<Integer, Employee> — mapping employee ID to Employee object.
         Map<Integer, Employee> mamap = employees.stream()
                 .collect(Collectors.toMap(Employee::getId, x -> x));
-        //OR
+                                    //OR
         Map<Integer, Employee> mmmaap = employees.stream()
                 .collect(Collectors.toMap(Employee::getId, Function.identity()));
 
@@ -179,10 +180,10 @@ public class Main {
 
 
         //19. Without using distinct(), remove duplicate employees by ID using streams.
-        List<Employee> liissst = employees.stream()
-                .filter(x -> employees.stream()
-                        .filter(y -> y.getSalary() == x.getSalary())
-                        .count() > 1)
+        Set<Integer> ids = new HashSet<>();
+
+        List<Employee> list = employees.stream()
+                .filter(x -> ids.add(x.getId()))
                 .collect(Collectors.toList());
 
 
