@@ -158,7 +158,7 @@ public class Main {
                 .collect(Collectors.groupingBy(
                         x -> x.getName().length(),
                         Collectors.maxBy(Comparator.comparing(Employee::getSalary))
-                ));
+                )); 
         //OR
         Map<Integer, Employee> ma1map = employees.stream()
                 .collect(Collectors.groupingBy(
